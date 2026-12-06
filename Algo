@@ -1,0 +1,224 @@
+1) Pseudocode for Genetic Algorithm
+
+BEGIN
+
+Initialize population P
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of each individual
+
+      Select parents from population
+
+      Perform crossover on parents
+
+      Perform mutation on offspring
+
+      Create new population
+
+END WHILE
+
+Find best individual
+
+Display best solution
+
+END
+
+
+
+
+==================================================================================================================================================
+
+
+
+2) Particle Swarm Optimization for Function Optimization
+
+BEGIN
+
+Initialize particles with random positions and velocities
+
+Find initial personal best (Pbest)
+
+Find initial global best (Gbest)
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of each particle
+
+      Update Pbest of particles
+
+      Update Gbest of swarm
+
+      Update velocity of each particle
+
+      Update position of each particle
+
+END WHILE
+
+Display Gbest solution
+
+END
+
+
+
+
+==================================================================================================================================================
+
+
+
+3) Ant Colony Optimization for the Traveling Salesman Problem
+
+BEGIN
+
+Initialize pheromone trails
+
+WHILE stopping condition not reached
+
+      FOR each ant
+
+            Construct a complete tour
+
+            Calculate tour length
+
+      END FOR
+
+      Update pheromone trails
+
+      Store best tour found
+
+END WHILE
+
+Display best tour and distance
+
+END
+
+
+
+==================================================================================================================================================
+
+
+
+
+
+4) Cuckoo Search (CS):
+
+BEGIN
+
+Initialize nests randomly
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of all nests
+
+      Generate new solutions using Lévy flights
+
+      Keep better solutions
+
+      Abandon worst nests
+
+      Generate new random nests
+
+      Store best solution
+
+END WHILE
+
+Display best solution
+
+END
+
+
+
+==================================================================================================================================================
+
+
+
+
+5) Grey Wolf Optimizer (GWO) 
+
+BEGIN
+
+Initialize wolf population
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of all wolves
+
+      Identify Alpha, Beta, and Delta wolves
+
+      Update positions of remaining wolves
+
+      Update best solution
+
+END WHILE
+
+Display Alpha wolf solution
+
+END
+
+
+
+
+==================================================================================================================================================
+
+
+
+
+6) Parallel Cellular Algorithms and Programs
+
+BEGIN
+
+Initialize cellular grid
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of all cells
+
+      FOR each cell
+
+            Check neighboring cells
+
+            Update cell state
+
+      END FOR
+
+      Store best solution
+
+END WHILE
+
+Display best solution
+
+END
+
+
+
+==================================================================================================================================================
+
+
+
+
+
+7) Optimization via Gene Expression Algorithms
+
+BEGIN
+
+Initialize genetic sequences
+
+WHILE stopping condition not reached
+
+      Evaluate fitness
+
+      Select best sequences
+
+      Perform crossover
+
+      Apply mutation
+
+      Express genes into solutions
+
+      Update best solution
+
+END WHILE
+
+Display best solution
+
+END
