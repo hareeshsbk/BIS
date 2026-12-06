@@ -1,0 +1,23 @@
+BEGIN
+
+Initialize population P
+
+WHILE stopping condition not reached
+
+      Evaluate fitness of each individual
+
+      Select parents from population
+
+      Perform crossover on parents
+
+      Perform mutation on offspring
+
+      Create new population
+
+END WHILE
+
+Find best individual
+
+Display best solution
+
+END
