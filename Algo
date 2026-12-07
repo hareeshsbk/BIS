@@ -27,6 +27,72 @@ END
 
 
 
+# ============================================================
+# ALGORITHM : Genetic Algorithm (GA)
+# APPLICATION : Logistics and Courier Route Optimization
+# ============================================================
+
+"""
+Sample Output:
+
+Best Route = [0, 1, 3, 2]
+Minimum Distance = 80
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Distance matrix between delivery locations
+dist = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+POP_SIZE = 10
+GENERATIONS = 50
+MUTATION_RATE = 0.1
+
+# Fitness = Total route distance
+def fitness(route):
+    total = 0
+
+    for i in range(len(route) - 1):
+        total += dist[route[i]][route[i + 1]]
+
+    total += dist[route[-1]][route[0]]  # Return to start
+    return total
+
+# Initial population of routes
+population = [
+    random.sample(range(4), 4)
+    for _ in range(POP_SIZE)
+]
+
+# GA iterations
+for _ in range(GENERATIONS):
+
+    population.sort(key=fitness)
+
+    new_population = population[:2]  # Elite selection
+
+    while len(new_population) < POP_SIZE:
+
+        parent1, parent2 = random.sample(population[:5], 2)
+
+        # Crossover
+        cut = random.randint(1, 2)
+        child = parent1[:cut]
+
+        for city in parent2:
+            if city not in child:
+                child.append(city)
+
+
+
+
 ==================================================================================================================================================
 
 
@@ -58,6 +124,62 @@ END WHILE
 Display Gbest solution
 
 END
+
+
+
+
+# ============================================================
+# ALGORITHM : Particle Swarm Optimization (PSO)
+# APPLICATION : Renewable Input Optimization
+# ============================================================
+
+"""
+Sample Output:
+
+Optimal Renewable Input = 50.01
+Maximum Energy Output = 2500.00
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Fitness function (renewable energy output)
+def fitness(x):
+    return -(x - 50)**2 + 2500
+
+num_particles = 10
+iterations = 50
+w = 0.5
+c1 = 1.5
+c2 = 1.5
+
+# Initialize particles
+position = [random.uniform(0, 100) for _ in range(num_particles)]
+velocity = [random.uniform(-1, 1) for _ in range(num_particles)]
+
+pbest = position[:]
+gbest = max(position, key=fitness)
+
+for _ in range(iterations):
+
+    for i in range(num_particles):
+
+        velocity[i] = (
+            w * velocity[i]
+            + c1 * random.random() * (pbest[i] - position[i])
+            + c2 * random.random() * (gbest - position[i])
+        )
+
+        position[i] += velocity[i]
+
+        if fitness(position[i]) > fitness(pbest[i]):
+            pbest[i] = position[i]
+
+    gbest = max(pbest, key=fitness)
+
+print("Optimal Renewable Input =", round(gbest, 2))
+print("Maximum Energy Output =", round(fitness(gbest), 2))
 
 
 
@@ -94,6 +216,61 @@ END
 
 
 
+# ============================================================
+# ALGORITHM : Ant Colony Optimization (ACO)
+# APPLICATION : Best Bus Route Optimization
+# ============================================================
+
+"""
+Sample Output:
+
+Best Bus Route = [0, 1, 3, 2, 0]
+Minimum Distance = 80
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Distance matrix between bus stops
+dist = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+num_ants = 10
+iterations = 50
+
+best_route = None
+best_distance = float('inf')
+
+for _ in range(iterations):
+
+    for _ in range(num_ants):
+
+        # Construct route
+        route = random.sample(range(4), 4)
+
+        # Calculate distance
+        distance = 0
+        for i in range(len(route) - 1):
+            distance += dist[route[i]][route[i + 1]]
+
+        distance += dist[route[-1]][route[0]]
+
+        # Update best route
+        if distance < best_distance:
+            best_distance = distance
+            best_route = route
+
+print("Best Bus Route =", best_route + [best_route[0]])
+print("Minimum Distance =", best_distance)
+
+
+
+
 ==================================================================================================================================================
 
 
@@ -127,6 +304,55 @@ Display best solution
 END
 
 
+# ============================================================
+# ALGORITHM : Cuckoo Search (CS)
+# APPLICATION : Warehouse Robot Path Optimization
+# ============================================================
+
+"""
+Sample Output:
+
+Best Robot Position = 25.03
+Maximum Efficiency = 1000.00
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Fitness function (robot efficiency)
+def fitness(x):
+    return -(x - 25) ** 2 + 1000
+
+num_nests = 10
+iterations = 50
+discovery_rate = 0.25
+
+# Initialize nests (robot positions)
+nests = [random.uniform(0, 50) for _ in range(num_nests)]
+
+for _ in range(iterations):
+
+    # Generate new solutions using Levy-like random flight
+    for i in range(num_nests):
+
+        new_pos = nests[i] + random.uniform(-5, 5)
+
+        if fitness(new_pos) > fitness(nests[i]):
+            nests[i] = new_pos
+
+    # Abandon worst nests
+    nests.sort(key=fitness)
+
+    for i in range(int(discovery_rate * num_nests)):
+        nests[i] = random.uniform(0, 50)
+
+best = max(nests, key=fitness)
+
+print("Best Robot Position =", round(best, 2))
+print("Maximum Efficiency =", round(fitness(best), 2))
+
+
 
 ==================================================================================================================================================
 
@@ -154,6 +380,56 @@ END WHILE
 Display Alpha wolf solution
 
 END
+
+
+
+# ============================================================
+# ALGORITHM : Grey Wolf Optimizer (GWO)
+# APPLICATION : Solar Photovoltaic Maximum Power Point Tracking (MPPT)
+# ============================================================
+
+"""
+Sample Output:
+
+Optimal Duty Cycle = 0.75
+Maximum Power = 1000.00 W
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Fitness function (simulated PV power output)
+def fitness(x):
+    return -(x - 0.75) ** 2 * 1000 + 1000
+
+num_wolves = 10
+iterations = 50
+
+# Initialize wolves (duty cycle values)
+wolves = [random.uniform(0, 1) for _ in range(num_wolves)]
+
+for _ in range(iterations):
+
+    # Sort wolves by fitness
+    wolves.sort(key=fitness, reverse=True)
+
+    alpha = wolves[0]
+    beta = wolves[1]
+    delta = wolves[2]
+
+    # Update positions
+    for i in range(num_wolves):
+
+        wolves[i] = (wolves[i] + alpha + beta + delta) / 4
+
+        # Keep value within range [0,1]
+        wolves[i] = max(0, min(1, wolves[i]))
+
+best = max(wolves, key=fitness)
+
+print("Optimal Duty Cycle =", round(best, 2))
+print("Maximum Power =", round(fitness(best), 2), "W")
 
 
 
@@ -191,6 +467,56 @@ END
 
 
 
+
+# ============================================================
+# ALGORITHM : Parallel Cellular Algorithm (PCA)
+# APPLICATION : High Throughput Chemical Transcriptomics
+# ============================================================
+
+"""
+Sample Output:
+
+Best Gene Expression Value = 50.02
+Maximum Fitness = 1000.00
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Fitness function (simulated gene expression optimization)
+def fitness(x):
+    return -(x - 50) ** 2 + 1000
+
+grid_size = 10
+iterations = 50
+
+# Initialize cells (gene expression values)
+cells = [random.uniform(0, 100) for _ in range(grid_size)]
+
+for _ in range(iterations):
+
+    new_cells = cells[:]
+
+    for i in range(grid_size):
+
+        # Find neighbors
+        left = cells[(i - 1) % grid_size]
+        right = cells[(i + 1) % grid_size]
+
+        # Update state using neighboring information
+        new_cells[i] = (cells[i] + left + right) / 3
+
+    cells = new_cells
+
+best = max(cells, key=fitness)
+
+print("Best Gene Expression Value =", round(best, 2))
+print("Maximum Fitness =", round(fitness(best), 2))
+
+
+
+
 ==================================================================================================================================================
 
 
@@ -222,3 +548,62 @@ END WHILE
 Display best solution
 
 END
+
+
+
+
+# ============================================================
+# ALGORITHM : Gene Expression Algorithm (GEA)
+# APPLICATION : Dynamic and Auto-Inducible Control
+# ============================================================
+
+"""
+Sample Output:
+
+Best Gene Sequence = 74.98
+Maximum Control Efficiency = 1000.00
+
+(Note: Output may vary due to random initialization.)
+"""
+
+import random
+
+# Fitness function (simulated control efficiency)
+def fitness(gene):
+    return -(gene - 75) ** 2 + 1000
+
+POP_SIZE = 10
+GENERATIONS = 50
+MUTATION_RATE = 0.1
+
+# Initialize population (gene sequences)
+population = [random.uniform(0, 100) for _ in range(POP_SIZE)]
+
+for _ in range(GENERATIONS):
+
+    # Selection
+    population.sort(key=fitness, reverse=True)
+    new_population = population[:2]
+
+    # Crossover and Mutation
+    while len(new_population) < POP_SIZE:
+
+        p1, p2 = random.sample(population[:5], 2)
+
+        child = (p1 + p2) / 2
+
+        if random.random() < MUTATION_RATE:
+            child += random.uniform(-5, 5)
+
+        new_population.append(child)
+
+    population = new_population
+
+# Gene Expression (decode best gene into solution)
+best_gene = max(population, key=fitness)
+
+print("Best Gene Sequence =", round(best_gene, 2))
+print("Maximum Control Efficiency =", round(fitness(best_gene), 2))
+
+
+
